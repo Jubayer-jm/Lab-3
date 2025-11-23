@@ -1,0 +1,63 @@
+import java.util.Scanner;
+
+public class FactorionNumber {
+
+    /**
+     * Method to calculate the factorial of a number (e.g., 5! = 120).
+     * Handles 0! = 1 correctly.
+     */
+    public static int factorial(int n) {
+        int fact = 1;
+        for (int i = 2; i <= n; i++) {
+            fact *= i;
+        }
+        return fact;
+    }
+
+    /**
+     * Method to check if a number is a Factorion.
+     * Logic: Extracts digits, calculates their factorials, and compares the sum to the original number.
+     */
+    public static boolean isFactorion(int number) {
+        int originalNumber = number;
+        int sum = 0;
+
+        // Loop to process each digit
+        while (number > 0) {
+            int digit = number % 10; // Extract the last digit
+            sum += factorial(digit); // Add factorial of digit to sum
+            number /= 10;            // Remove the last digit
+        }
+
+        return sum == originalNumber;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // 1. Input the range
+        System.out.print("Enter the lower bound of the range: ");
+        int lowerBound = scanner.nextInt();
+
+        System.out.print("Enter the upper bound of the range: ");
+        int upperBound = scanner.nextInt();
+
+        System.out.println("Factorion numbers in the range:");
+        boolean found = false;
+
+        // 2. Iterate through the range to find Factorion numbers
+        for (int i = lowerBound; i <= upperBound; i++) {
+            if (isFactorion(i)) {
+                System.out.println(i);
+                found = true;
+            }
+        }
+
+        // 3. Handle case where no numbers are found
+        if (!found) {
+            System.out.println("No factorion numbers found in the given range.");
+        }
+
+        scanner.close();
+    }
+}
